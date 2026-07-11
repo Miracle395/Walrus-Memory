@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@mysten-incubation/memwal": "^0.0.7"
+  }
+}
