@@ -1,5 +1,5 @@
 import { MemWalManual } from "@mysten-incubation/memwal/manual";
-import { SuiClient, getFullnodeUrl } from "@mysten/sui/client";
+import { SuiGrpcClient } from "@mysten/sui/grpc";
 
 const MEMWAL_PRIVATE_KEY = process.env.MEMWAL_PRIVATE_KEY;
 const MEMWAL_ACCOUNT_ID = process.env.MEMWAL_ACCOUNT_ID;
@@ -11,7 +11,10 @@ if (!SUI_PRIVATE_KEY) throw new Error("Missing SUI_PRIVATE_KEY env var (bech32 s
 
 const PACKAGE_ID = "0xcee7a6fd8de52ce645c38332bde23d4a30fd9426bc4681409733dd50958a24c6";
 
-const suiClient = new SuiClient({ url: getFullnodeUrl("mainnet") });
+const suiClient = new SuiGrpcClient({
+  network: "mainnet",
+  baseUrl: "https://fullnode.mainnet.sui.io:443",
+});
 
 const memwal = MemWalManual.create({
   key: MEMWAL_PRIVATE_KEY,
